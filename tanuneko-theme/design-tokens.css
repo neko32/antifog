@@ -1,0 +1,161 @@
+/* ==========================================================
+   Tanuneko Lab. Design Tokens
+   抽出元: https://neko32.github.io/tanunekolab_portfolio/styles.css
+   (2026-11-29 時点)
+   ========================================================== */
+
+:root {
+  /* ---------- Color: brand ---------- */
+  --tn-color-primary: #7297c5;        /* 氷青 (メイン/アクセント) */
+  --tn-color-primary-dark: #5a7ba5;   /* hover / pressed */
+  --tn-color-on-primary: #ffffff;     /* primary 上の文字 */
+
+  /* ---------- Color: text ---------- */
+  --tn-color-text: #1a1a1a;           /* 本文・見出し */
+  --tn-color-text-light: #666666;     /* 説明文・サブテキスト */
+  --tn-color-text-lighter: #999999;   /* 補助 (装飾用途推奨) */
+
+  /* ---------- Color: surface ---------- */
+  --tn-color-bg: #ffffff;
+  --tn-color-bg-light: #f8f8f8;       /* セクション交互背景 / hover */
+  --tn-color-border: #e5e5e5;
+  --tn-color-overlay: rgba(0, 0, 0, 0.85);       /* lightbox */
+  --tn-color-footer-text: rgba(255, 255, 255, 0.8);
+  --tn-nav-gradient: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0.2));
+
+  /* ---------- Typography ---------- */
+  --tn-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  /* 推奨拡張: 日本語フォントを明示したい場合
+     --tn-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue',
+                     'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, Arial, sans-serif; */
+
+  --tn-font-size-base: 16px;
+  --tn-line-height-base: 1.7;
+  --tn-line-height-tight: 1.1;   /* hero title */
+  --tn-line-height-relaxed: 1.8; /* 長文 */
+
+  --tn-font-weight-light: 300;   /* 大見出し (hero / section / page title) */
+  --tn-font-weight-regular: 400; /* 本文・h3・ボタン */
+  --tn-font-weight-semibold: 600;/* ブランド名・言語切替 */
+  --tn-font-weight-bold: 700;    /* アイコン文字 */
+
+  /* type scale (desktop) */
+  --tn-text-display: 64px;   /* page-title */
+  --tn-text-hero: 60px;      /* hero-title */
+  --tn-text-h2: 48px;        /* section-title */
+  --tn-text-h2-sub: 40px;    /* about h2 */
+  --tn-text-h3-lg: 28px;
+  --tn-text-h3: 24px;        /* card title */
+  --tn-text-lead: 20px;      /* subtitle / nav-brand */
+  --tn-text-body: 16px;
+  --tn-text-sm: 15px;        /* nav, button, card text */
+  --tn-text-xs: 14px;        /* footer */
+  --tn-text-2xs: 13px;
+  --tn-text-tag: 12px;       /* uppercase tag */
+
+  --tn-tracking-tighter: -0.03em; /* 大見出し */
+  --tn-tracking-tight: -0.02em;
+  --tn-tracking-snug: -0.01em;
+  --tn-tracking-normal: 0.01em;   /* button */
+  --tn-tracking-wide: 0.05em;     /* tag */
+
+  /* ---------- Spacing (8px ベース) ---------- */
+  --tn-space-1: 4px;
+  --tn-space-2: 8px;
+  --tn-space-3: 12px;
+  --tn-space-4: 16px;
+  --tn-space-5: 20px;
+  --tn-space-6: 24px;
+  --tn-space-8: 32px;
+  --tn-space-10: 40px;
+  --tn-space-12: 48px;
+  --tn-space-15: 60px;
+  --tn-space-20: 80px;
+  --tn-space-25: 100px;   /* section padding */
+  --tn-space-30: 120px;   /* hero top */
+
+  /* ---------- Layout ---------- */
+  --tn-container-max: 1200px;
+  --tn-container-pad: 40px;   /* 1024以下 32 / 768以下 24 */
+  --tn-content-max: 800px;
+  --tn-bp-lg: 1024px;
+  --tn-bp-md: 768px;
+  --tn-bp-sm: 480px;
+
+  /* ---------- Shape / Effect ---------- */
+  --tn-radius-none: 0;        /* ボタン・カード・タグは角丸なし (重要な特徴) */
+  --tn-radius-sm: 6px;        /* 画像のみ */
+  --tn-radius-full: 50%;      /* bullet dot */
+  --tn-border-width: 1px;
+  --tn-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --tn-shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.6);
+  --tn-transition: 0.2s ease;
+}
+
+/* ==========================================================
+   基本コンポーネント (サイトの見た目を再現する最小セット)
+   ========================================================== */
+.tn-body {
+  font-family: var(--tn-font-sans);
+  font-size: var(--tn-font-size-base);
+  line-height: var(--tn-line-height-base);
+  color: var(--tn-color-text);
+  background: var(--tn-color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tn-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border: 1px solid var(--tn-color-primary);
+  border-radius: var(--tn-radius-none);
+  font-size: var(--tn-text-sm);
+  font-weight: var(--tn-font-weight-regular);
+  letter-spacing: var(--tn-tracking-normal);
+  text-decoration: none;
+  transition: all var(--tn-transition);
+}
+.tn-btn--primary { background: var(--tn-color-primary); color: var(--tn-color-on-primary); }
+.tn-btn--primary:hover { background: var(--tn-color-primary-dark); border-color: var(--tn-color-primary-dark); }
+.tn-btn--secondary { background: transparent; color: var(--tn-color-primary); }
+.tn-btn--secondary:hover { background: var(--tn-color-primary); color: var(--tn-color-on-primary); }
+
+.tn-card {
+  background: var(--tn-color-bg);
+  border: 1px solid var(--tn-color-border);
+  border-radius: var(--tn-radius-none);
+  padding: var(--tn-space-10);
+  transition: border-color var(--tn-transition);
+}
+.tn-card:hover { border-color: var(--tn-color-primary); }
+
+.tn-tag {
+  background: var(--tn-color-primary);
+  color: var(--tn-color-on-primary);
+  padding: 4px 12px;
+  font-size: var(--tn-text-tag);
+  letter-spacing: var(--tn-tracking-wide);
+  text-transform: uppercase;
+}
+
+.tn-heading-display {
+  font-weight: var(--tn-font-weight-light);
+  letter-spacing: var(--tn-tracking-tighter);
+  line-height: var(--tn-line-height-tight);
+}
+
+.tn-list { list-style: none; padding-left: 0; }
+.tn-list li { position: relative; padding: 12px 0 12px 24px; color: var(--tn-color-text-light); }
+.tn-list li::before {
+  content: ''; position: absolute; left: 0; top: 18px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--tn-color-primary);
+}
+
+.tn-footer {
+  background: var(--tn-color-primary);
+  color: var(--tn-color-footer-text);
+  padding: var(--tn-space-15) 0;
+  font-size: var(--tn-text-xs);
+}

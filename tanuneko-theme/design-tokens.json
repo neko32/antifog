@@ -1,0 +1,48 @@
+{
+  "$description": "Tanuneko Lab. design tokens (W3C Design Tokens 形式風). Source: https://neko32.github.io/tanunekolab_portfolio/styles.css",
+  "color": {
+    "primary":      { "$type": "color", "$value": "#7297c5" },
+    "primaryDark":  { "$type": "color", "$value": "#5a7ba5" },
+    "onPrimary":    { "$type": "color", "$value": "#ffffff" },
+    "text":         { "$type": "color", "$value": "#1a1a1a" },
+    "textLight":    { "$type": "color", "$value": "#666666" },
+    "textLighter":  { "$type": "color", "$value": "#999999" },
+    "bg":           { "$type": "color", "$value": "#ffffff" },
+    "bgLight":      { "$type": "color", "$value": "#f8f8f8" },
+    "border":       { "$type": "color", "$value": "#e5e5e5" },
+    "overlay":      { "$type": "color", "$value": "rgba(0,0,0,0.85)" },
+    "footerText":   { "$type": "color", "$value": "rgba(255,255,255,0.8)" }
+  },
+  "font": {
+    "family": {
+      "sans": { "$type": "fontFamily", "$value": ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"] }
+    },
+    "weight": {
+      "light": { "$type": "fontWeight", "$value": 300 },
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "semibold": { "$type": "fontWeight", "$value": 600 },
+      "bold": { "$type": "fontWeight", "$value": 700 }
+    },
+    "size": {
+      "display": { "$type": "dimension", "$value": "64px" },
+      "hero":    { "$type": "dimension", "$value": "60px" },
+      "h2":      { "$type": "dimension", "$value": "48px" },
+      "h2Sub":   { "$type": "dimension", "$value": "40px" },
+      "h3Lg":    { "$type": "dimension", "$value": "28px" },
+      "h3":      { "$type": "dimension", "$value": "24px" },
+      "lead":    { "$type": "dimension", "$value": "20px" },
+      "body":    { "$type": "dimension", "$value": "16px" },
+      "sm":      { "$type": "dimension", "$value": "15px" },
+      "xs":      { "$type": "dimension", "$value": "14px" },
+      "2xs":     { "$type": "dimension", "$value": "13px" },
+      "tag":     { "$type": "dimension", "$value": "12px" }
+    },
+    "lineHeight": { "tight": 1.1, "base": 1.7, "relaxed": 1.8 },
+    "letterSpacing": { "tighter": "-0.03em", "tight": "-0.02em", "snug": "-0.01em", "normal": "0.01em", "wide": "0.05em" }
+  },
+  "space": { "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px", "6": "24px", "8": "32px", "10": "40px", "12": "48px", "15": "60px", "20": "80px", "25": "100px", "30": "120px" },
+  "layout": { "containerMax": "1200px", "containerPad": { "default": "40px", "lg": "32px", "md": "24px" }, "breakpoints": { "lg": "1024px", "md": "768px", "sm": "480px" } },
+  "radius": { "none": "0", "sm": "6px", "full": "50%" },
+  "shadow": { "sm": "0 2px 6px rgba(0,0,0,0.06)", "lg": "0 10px 40px rgba(0,0,0,0.6)" },
+  "transition": { "default": "0.2s ease" }
+}

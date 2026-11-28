@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  check:
+    name: fmt / clippy / test / coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy, llvm-tools-preview
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov,cargo-audit
+
+      - name: rustfmt
+        run: cargo fmt --check
+      - name: clippy (pedantic, deny hard errors)
+        run: cargo clippy --all-targets -- -W clippy::pedantic -D clippy::correctness -D clippy::suspicious
+      - name: test + coverage (>= 90% lines)
+        run: cargo llvm-cov --all-targets --fail-under-lines 90 --html --output-dir target/coverage
+      - name: dependency audit
+        run: cargo audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html
+          path: app/target/coverage/html

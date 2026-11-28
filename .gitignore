@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Cateye (Rust) ---
+app/target/
+app/bin/*
+!app/bin/.gitkeep
+scripts_local/logs/
+# private project instructions
+CLAUDE.local.md

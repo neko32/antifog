@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cateye Dependencies</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1d2430; --muted:#5b6575; --line:#e3e7ee; --accent:#b7791f; --chip:#fdf6e7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171c; --fg:#e6e9ef; --muted:#9aa4b2; --line:#2a313b; --accent:#f6c453; --chip:#2b2516; }
+  }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; color: var(--accent); }
+  p.lead { color: var(--muted); margin: 0 0 16px; }
+  .wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  td.v { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+  td.n { font-weight: 600; white-space: nowrap; }
+  .chip { display:inline-block; background:var(--chip); color:var(--accent); border-radius: 999px; padding: 1px 8px; font-size: 12px; margin-left: 4px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🐱 Cateye — 依存ライブラリ一覧</h1>
+  <p class="lead">バックエンドとCLIは単一の Rust クレート <code>cateye</code> です。フロントエンドは TUI（ratatui）で、同じクレートに含まれます。2026-11-29 時点で解決されたバージョンです。<code>cargo audit</code>: 脆弱性 0 件・警告 0 件（320 crates）。</p>
+
+  <h2>共有コンポーネント（ランタイム / ドメイン）</h2>
+  <div class="wrap"><table>
+    <tr><th>ライブラリ</th><th>バージョン</th><th>用途</th></tr>
+    <tr><td class="n">tokio</td><td class="v">1.54.1</td><td>非同期ランタイム。チャネル、タイマー、並列シミュレーションタスクに使用</td></tr>
+    <tr><td class="n">serde</td><td class="v">1.0.229</td><td>シリアライズとデシリアライズ。newtype の <code>try_from</code> で境界バリデーションを行う</td></tr>
+    <tr><td class="n">serde_json</td><td class="v">1.0.154</td><td>JSON の処理（API、LLM の構造化出力、JSON Schema）</td></tr>
+    <tr><td class="n">toml</td><td class="v">1.2.3</td><td>インシデントシナリオ定義の読み込み（serde_yaml はメンテナンス終了のため不採用）</td></tr>
+    <tr><td class="n">jiff</td><td class="v">1.0.3</td><td>タイムスタンプ（UTC）。chrono がメンテナンス終了（RUSTSEC-2026-0543）になったため置き換え</td></tr>
+    <tr><td class="n">regex</td><td class="v">1.13.2</td><td>秘密情報のリダクションとチャネル名の検証</td></tr>
+    <tr><td class="n">thiserror</td><td class="v">2.0.21</td><td>型付きエラーの定義</td></tr>
+    <tr><td class="n">anyhow</td><td class="v">1.0.105</td><td>CLI 層のエラー集約</td></tr>
+    <tr><td class="n">tracing</td><td class="v">0.1.44</td><td>構造化ログ</td></tr>
+    <tr><td class="n">tracing-subscriber</td><td class="v">0.3.23</td><td>ログ出力（<code>RUST_LOG</code> によるフィルタ）</td></tr>
+    <tr><td class="n">clap</td><td class="v">4.6.10</td><td>CLI 引数と環境変数の解析（サブコマンド hub / simulate / agent / tui）</td></tr>
+    <tr><td class="n">dotenvy</td><td class="v">0.15.7</td><td><code>.env</code> の読み込み</td></tr>
+  </table></div>
+
+  <h2>バックエンド API（Chat Hub / LM Studio 連携）</h2>
+  <div class="wrap"><table>
+    <tr><th>ライブラリ</th><th>バージョン</th><th>用途</th></tr>
+    <tr><td class="n">axum</td><td class="v">0.8.9 <span class="chip">ws</span></td><td>Chat Hub の HTTP / WebSocket サーバ、認証ミドルウェア、ボディサイズ制限</td></tr>
+    <tr><td class="n">reqwest</td><td class="v">0.13.5 <span class="chip">json, no TLS</span></td><td>LM Studio（OpenAI 互換 API）と Hub への HTTP クライアント。localhost 専用のため TLS を無効化し、攻撃面を縮小</td></tr>
+    <tr><td class="n">tokio-tungstenite</td><td class="v">0.30.0</td><td>Hub の WebSocket クライアント（エージェントと TUI が購読に使用）</td></tr>
+    <tr><td class="n">futures-util</td><td class="v">0.3.34</td><td>Stream の操作</td></tr>
+  </table></div>
+
+  <h2>フロントエンド（TUI）</h2>
+  <div class="wrap"><table>
+    <tr><th>ライブラリ</th><th>バージョン</th><th>用途</th></tr>
+    <tr><td class="n">ratatui</td><td class="v">0.30.2</td><td>ターミナル UI。チャネルグリッドと Fog Report パネルの描画、<code>TestBackend</code> による描画テスト。crossterm バックエンドを同梱</td></tr>
+  </table></div>
+
+  <h2>開発・テスト専用</h2>
+  <div class="wrap"><table>
+    <tr><th>ライブラリ / ツール</th><th>バージョン</th><th>用途</th></tr>
+    <tr><td class="n">wiremock</td><td class="v">0.6.5</td><td>LM Studio の HTTP モック（統合テストと E2E テスト）</td></tr>
+    <tr><td class="n">tokio <span class="chip">test-util</span></td><td class="v">1.54.1</td><td>時間を一時停止するテスト（ウィンドウ、バックオフ、シミュレータ）</td></tr>
+    <tr><td class="n">cargo-llvm-cov</td><td class="v">0.9.1</td><td>カバレッジ計測（90% 以上を CI で強制）</td></tr>
+    <tr><td class="n">cargo-audit</td><td class="v">0.23.0</td><td>RustSec アドバイザリによる依存ライブラリの検査</td></tr>
+  </table></div>
+
+  <h2>外部ランタイム依存</h2>
+  <div class="wrap"><table>
+    <tr><th>コンポーネント</th><th>モデル</th><th>用途</th></tr>
+    <tr><td class="n">LM Studio</td><td class="v">google/gemma-4-31b</td><td>分類、衝突検出、要約（<code>response_format: json_schema</code>）</td></tr>
+    <tr><td class="n">LM Studio</td><td class="v">text-embedding-nomic-embed-text-v1.5</td><td>重複メッセージのクラスタリング（768 次元）</td></tr>
+  </table></div>
+
+  <footer>Generated for the Cateye POC · versions from <code>cargo tree --depth 1</code></footer>
+</main>
+</body>
+</html>
